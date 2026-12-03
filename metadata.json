@@ -1,0 +1,8 @@
+{
+  "name": "RAIL",
+  "description": "Minimalist architectural clothing storefront featuring an interactive looping garment rail, filterable catalog, and studio wardrobe essentials.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}

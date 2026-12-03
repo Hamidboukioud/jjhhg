@@ -1,0 +1,121 @@
+@import "tailwindcss";
+
+:root {
+  --rail-paper: #f4efe5;
+  --rail-surface: #faf6ee;
+  --rail-surface-alt: #ebe3d3;
+  --rail-border: #ded5c4;
+  --rail-ink: #332d25;
+  --rail-muted: #7d7263;
+  --rail-brass: #8a7350;
+  --rail-brass-light: #b99e74;
+  --rail-brass-dark: #5f4c31;
+  --font-serif: Georgia, "Times New Roman", Times, serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    background-color: var(--rail-paper);
+    color: var(--rail-ink);
+    font-family: var(--font-sans);
+    overflow-x: hidden;
+  }
+
+  body {
+    background-color: var(--rail-paper);
+    color: var(--rail-ink);
+    overflow-x: hidden;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  .font-serif-display {
+    font-family: var(--font-serif);
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Brass horizontal rail gradient */
+.brass-rail-bar {
+  height: 10px;
+  background: linear-gradient(
+    180deg,
+    #c6ad83 0%,
+    #8a7350 45%,
+    #5f4d32 82%,
+    #9f865f 100%
+  );
+  border-top: 1px solid #d5bf99;
+  border-bottom: 1px solid #4e3e27;
+  box-shadow: 0 3px 8px rgba(51, 45, 37, 0.16);
+}
+
+/* 3D Garment Card Lift + 180deg Flip (No Zoom) */
+.garment-stage {
+  perspective: 1200px;
+}
+
+.garment-flipper {
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+  will-change: transform;
+}
+
+.garment-hover-target:hover .garment-flipper,
+.garment-hover-target:focus-visible .garment-flipper {
+  transform: translateY(-16px) scale(1.08) rotateY(180deg);
+}
+
+.garment-face {
+  backface-visibility: hidden;
+  -webkit-backface-visibility: hidden;
+}
+
+.garment-face-back {
+  transform: rotateY(180deg);
+}
+
+/* Native Horizontal Rail Visible Styled Scrollbar */
+.native-rail-scroll {
+  overflow-x: auto;
+  overflow-y: visible;
+  scrollbar-width: thin;
+  scrollbar-color: #8a7350 #e7dfd0;
+}
+
+.native-rail-scroll::-webkit-scrollbar {
+  height: 8px;
+}
+
+.native-rail-scroll::-webkit-scrollbar-track {
+  background: #e7dfd0;
+  border-radius: 999px;
+}
+
+.native-rail-scroll::-webkit-scrollbar-thumb {
+  background: #8a7350;
+  border-radius: 999px;
+  border: 2px solid #e7dfd0;
+}
+
+.native-rail-scroll::-webkit-scrollbar-thumb:hover {
+  background: #6c583a;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .garment-flipper {
+    transition: none;
+  }
+}
