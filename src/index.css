@@ -1,121 +1,308 @@
 @import "tailwindcss";
 
 :root {
-  --rail-paper: #f4efe5;
-  --rail-surface: #faf6ee;
-  --rail-surface-alt: #ebe3d3;
-  --rail-border: #ded5c4;
-  --rail-ink: #332d25;
-  --rail-muted: #7d7263;
-  --rail-brass: #8a7350;
-  --rail-brass-light: #b99e74;
-  --rail-brass-dark: #5f4c31;
-  --font-serif: Georgia, "Times New Roman", Times, serif;
-  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
-  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+  --olive: #4B5D2A;
+  --olive-deep: #2D3918;
+  --olive-soft: #6F8241;
+  --cream: #FBF5E8;
+  --cream-surface: #F4EAD3;
+  --cream-border: #DFCFAF;
+  --terracotta: #C2592B;
+  --terracotta-dark: #9B421B;
+  --golden: #E0A422;
+  --golden-soft: #F3CA62;
+  --brown-dark: #2A1C11;
+  --brown-mid: #4B3624;
+  --brown-muted: #705843;
+
+  --font-display-ar: "Amiri", Georgia, serif;
+  --font-sans-ar: "Cairo", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-brand-latin: "Cormorant Garamond", Georgia, serif;
+  --font-mono-num: "IBM Plex Mono", ui-monospace, monospace;
 }
 
 @layer base {
   html {
     scroll-behavior: smooth;
-    background-color: var(--rail-paper);
-    color: var(--rail-ink);
-    font-family: var(--font-sans);
+    background-color: var(--cream);
+    color: var(--brown-dark);
+    font-family: var(--font-sans-ar);
     overflow-x: hidden;
   }
 
   body {
-    background-color: var(--rail-paper);
-    color: var(--rail-ink);
+    background-color: var(--cream);
+    color: var(--brown-dark);
     overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
   }
+}
 
-  h1,
-  h2,
-  h3,
-  h4,
-  .font-serif-display {
-    font-family: var(--font-serif);
-  }
+.font-display-ar {
+  font-family: var(--font-display-ar);
+}
+
+.font-brand-latin {
+  font-family: var(--font-brand-latin);
+}
+
+.font-mono-num {
+  font-family: var(--font-mono-num);
+  font-variant-numeric: tabular-nums;
 }
 
 .tabular-nums {
   font-variant-numeric: tabular-nums;
 }
 
-/* Brass horizontal rail gradient */
-.brass-rail-bar {
-  height: 10px;
+/* Subtle Moroccan Zellige Geometric Band Divider */
+.zellige-hairline {
+  height: 6px;
+  background-image: repeating-linear-gradient(
+      135deg,
+      rgba(194, 89, 43, 0.28) 0 6px,
+      transparent 6px 12px
+    ),
+    repeating-linear-gradient(
+      45deg,
+      rgba(75, 93, 42, 0.28) 0 6px,
+      transparent 6px 12px
+    );
+  border-top: 1px solid rgba(112, 88, 67, 0.2);
+  border-bottom: 1px solid rgba(112, 88, 67, 0.2);
+}
+
+/* Luminous liquid pour flow pulse aligned over the Jabaniya stream */
+@keyframes pourFlowShimmer {
+  0% {
+    background-position: 0% 0%;
+    opacity: 0.78;
+  }
+  50% {
+    background-position: 0% 100%;
+    opacity: 1;
+  }
+  100% {
+    background-position: 0% 200%;
+    opacity: 0.78;
+  }
+}
+
+.bissara-pour-stream {
   background: linear-gradient(
     180deg,
-    #c6ad83 0%,
-    #8a7350 45%,
-    #5f4d32 82%,
-    #9f865f 100%
+    rgba(224, 164, 34, 0.15) 0%,
+    rgba(243, 202, 98, 0.92) 22%,
+    rgba(166, 179, 54, 0.95) 55%,
+    rgba(224, 164, 34, 0.85) 85%,
+    rgba(224, 164, 34, 0.1) 100%
   );
-  border-top: 1px solid #d5bf99;
-  border-bottom: 1px solid #4e3e27;
-  box-shadow: 0 3px 8px rgba(51, 45, 37, 0.16);
+  background-size: 100% 200%;
+  animation: pourFlowShimmer 1.1s linear infinite;
 }
 
-/* 3D Garment Card Lift + 180deg Flip (No Zoom) */
-.garment-stage {
-  perspective: 1200px;
+@keyframes bissaraDropFall {
+  0% {
+    transform: translateY(-10px) scale(0.75);
+    opacity: 0;
+  }
+  20% {
+    opacity: 0.95;
+  }
+  85% {
+    opacity: 0.95;
+  }
+  100% {
+    transform: translateY(155px) scale(1.12);
+    opacity: 0;
+  }
 }
 
-.garment-flipper {
-  position: relative;
-  transform-style: preserve-3d;
-  transition: transform 0.62s cubic-bezier(0.22, 1, 0.36, 1);
+.bissara-drop {
+  animation: bissaraDropFall 1.05s cubic-bezier(0.45, 0, 0.75, 0.9) infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes bowlInvertSway {
+  0%,
+  100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(0, -6px, 0) scale(1.015);
+  }
+}
+
+.hero-scene-breathe {
+  animation: bowlInvertSway 5.5s ease-in-out infinite;
   will-change: transform;
 }
 
-.garment-hover-target:hover .garment-flipper,
-.garment-hover-target:focus-visible .garment-flipper {
-  transform: translateY(-16px) scale(1.08) rotateY(180deg);
+@keyframes lanternSway {
+  0%,
+  100% {
+    transform: rotate(-3.5deg);
+  }
+  50% {
+    transform: rotate(3.5deg);
+  }
 }
 
-.garment-face {
-  backface-visibility: hidden;
-  -webkit-backface-visibility: hidden;
+.lantern-sway-left {
+  transform-origin: top center;
+  animation: lanternSway 5.4s ease-in-out infinite;
+  will-change: transform;
 }
 
-.garment-face-back {
-  transform: rotateY(180deg);
+.lantern-sway-right {
+  transform-origin: top center;
+  animation: lanternSway 6.2s ease-in-out infinite reverse;
+  will-change: transform;
 }
 
-/* Native Horizontal Rail Visible Styled Scrollbar */
-.native-rail-scroll {
+@keyframes godRaySweep {
+  0%,
+  100% {
+    transform: rotate(-4deg) scaleY(1);
+    opacity: 0.24;
+  }
+  50% {
+    transform: rotate(4deg) scaleY(1.08);
+    opacity: 0.44;
+  }
+}
+
+.lantern-god-ray {
+  transform-origin: top center;
+  animation: godRaySweep 6.8s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Warm kitchen steam wisp motion */
+@keyframes steamRise {
+  0% {
+    transform: translateY(24px) translateX(0px) scale(0.85);
+    opacity: 0;
+  }
+  25% {
+    opacity: 0.48;
+  }
+  60% {
+    transform: translateY(-60px) translateX(12px) scale(1.15);
+    opacity: 0.3;
+  }
+  100% {
+    transform: translateY(-140px) translateX(-10px) scale(1.38);
+    opacity: 0;
+  }
+}
+
+.steam-wisp {
+  animation: steamRise 4.2s ease-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Warm lantern glow pulse */
+@keyframes lanternFlicker {
+  0%,
+  100% {
+    opacity: 0.7;
+    transform: scale(1);
+  }
+  50% {
+    opacity: 0.98;
+    transform: scale(1.06);
+  }
+}
+
+.lantern-ambient-glow {
+  animation: lanternFlicker 3.4s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+@keyframes mouthSplashGlow {
+  0%,
+  100% {
+    transform: scale(0.85);
+    opacity: 0.45;
+  }
+  50% {
+    transform: scale(1.25);
+    opacity: 0.9;
+  }
+}
+
+.mouth-splash-pulse {
+  animation: mouthSplashGlow 1.15s ease-in-out infinite;
+  will-change: transform, opacity;
+}
+
+/* Smooth horizontal reviews track scrollbar */
+.reviews-scroll {
   overflow-x: auto;
-  overflow-y: visible;
   scrollbar-width: thin;
-  scrollbar-color: #8a7350 #e7dfd0;
+  scrollbar-color: var(--terracotta) var(--cream-surface);
 }
 
-.native-rail-scroll::-webkit-scrollbar {
+.reviews-scroll::-webkit-scrollbar {
   height: 8px;
 }
 
-.native-rail-scroll::-webkit-scrollbar-track {
-  background: #e7dfd0;
+.reviews-scroll::-webkit-scrollbar-track {
+  background: var(--cream-surface);
   border-radius: 999px;
 }
 
-.native-rail-scroll::-webkit-scrollbar-thumb {
-  background: #8a7350;
+.reviews-scroll::-webkit-scrollbar-thumb {
+  background: var(--terracotta);
   border-radius: 999px;
-  border: 2px solid #e7dfd0;
+  border: 2px solid var(--cream-surface);
 }
 
-.native-rail-scroll::-webkit-scrollbar-thumb:hover {
-  background: #6c583a;
+@keyframes zelligeBgDrift {
+  0% {
+    background-position: 0px 0px;
+  }
+  100% {
+    background-position: 120px 120px;
+  }
+}
+
+.hero-zellige-backdrop {
+  background-image: radial-gradient(
+      circle at 50% 42%,
+      rgba(224, 164, 34, 0.16) 0%,
+      rgba(194, 89, 43, 0.1) 35%,
+      transparent 70%
+    ),
+    repeating-linear-gradient(
+      60deg,
+      rgba(224, 164, 34, 0.06) 0 1px,
+      transparent 1px 32px
+    ),
+    repeating-linear-gradient(
+      -60deg,
+      rgba(75, 93, 42, 0.08) 0 1px,
+      transparent 1px 32px
+    );
+  background-size: 100% 100%, 64px 64px, 64px 64px;
+  animation: zelligeBgDrift 22s linear infinite;
 }
 
 @media (prefers-reduced-motion: reduce) {
   html {
     scroll-behavior: auto;
   }
-  .garment-flipper {
-    transition: none;
+  .bissara-pour-stream,
+  .bissara-drop,
+  .hero-scene-breathe,
+  .lantern-sway-left,
+  .lantern-sway-right,
+  .lantern-god-ray,
+  .steam-wisp,
+  .lantern-ambient-glow,
+  .mouth-splash-pulse,
+  .hero-zellige-backdrop {
+    animation: none;
   }
 }
