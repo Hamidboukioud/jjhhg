@@ -1,0 +1,88 @@
+:root {
+  --aur-black: #080808;
+  --aur-charcoal: #151515;
+  --aur-charcoal-elevated: #1C1B19;
+  --aur-gold: #C6A66A;
+  --aur-gold-warm: #D4AF70;
+  --aur-ivory: #F5F0E8;
+  --aur-muted: #9E9689;
+  --aur-border: rgba(198, 166, 106, 0.18);
+  --font-serif: 'Cormorant Garamond', Georgia, serif;
+  --font-sans: 'Plus Jakarta Sans', 'Cairo', system-ui, -apple-system, sans-serif;
+  --font-mono: 'IBM Plex Mono', monospace;
+}
+
+html {
+  background-color: var(--aur-black);
+  color: var(--aur-ivory);
+  scroll-behavior: smooth;
+  font-family: var(--font-sans);
+}
+
+html[dir="rtl"] {
+  font-family: 'Cairo', 'Plus Jakarta Sans', sans-serif;
+}
+
+.font-editorial {
+  font-family: var(--font-serif);
+}
+
+.font-mono-tabular {
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+}
+
+/* Luxury subtle scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: #080808;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(198, 166, 106, 0.28);
+  border-radius: 3px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(212, 175, 112, 0.55);
+}
+
+/* Editorial hairlines & gold shimmer accent */
+.aur-hairline {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(198, 166, 106, 0.45) 50%,
+    transparent 100%
+  );
+}
+
+.aur-gold-gradient-text {
+  background: linear-gradient(120deg, #F5F0E8 0%, #D4AF70 48%, #C6A66A 75%, #F5F0E8 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+}
+
+.aur-text-mask {
+  overflow: hidden;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

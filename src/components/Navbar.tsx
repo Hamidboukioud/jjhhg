@@ -1,126 +1,321 @@
-import { useEffect, useState } from 'react';
-import { Menu, ShoppingBag, X } from 'lucide-react';
-import { RESTAURANT_CONFIG } from '../data/bissaraData.ts';
+import React, { useEffect, useState } from 'react';
+import { Heart, KeyRound, Menu, Search, ShoppingBag, User, X } from 'lucide-react';
+import { AnimatePresence, motion } from 'motion/react';
+import { useStore } from '../context/StoreContext';
+import type { CurrencyCode, LanguageCode } from '../types/jewelry';
 
-interface NavbarProps {
-  cartCount: number;
-  onOrderClick: () => void;
-}
+export const Navbar: React.FC = () => {
+  const {
+    route,
+    t,
+    currency,
+    language,
+    wishlistIds,
+    cartItemCount,
+    setRoute,
+    scrollToSection,
+    setCartOpen,
+    setSearchOpen,
+    setCurrency,
+    setLanguage,
+  } = useStore();
 
-const NAV_LINKS = [
-  { href: '#hero', label: 'الرئيسية' },
-  { href: '#menu', label: 'المينيو' },
-  { href: '#story', label: 'قصتنا' },
-  { href: '#reviews', label: 'آراء الزبناء' },
-  { href: '#contact', label: 'تواصل معنا' },
-] as const;
-
-export function Navbar({ cartCount, onOrderClick }: NavbarProps) {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
-    const onScroll = () => {
-      setScrolled(window.scrollY > 36);
-    };
+    const onScroll = () => setScrolled(window.scrollY > 36);
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
     return () => window.removeEventListener('scroll', onScroll);
   }, []);
 
+  const isSolid = scrolled || route !== 'home';
+
+  const handleNavClick = (target: 'top' | 'collections-section' | 'jewelry-catalog' | 'our-story-section') => {
+    setMobileOpen(false);
+    scrollToSection(target);
+  };
+
   return (
-    <header className="fixed inset-x-0 top-0 z-40 px-3 pt-3 sm:px-6 sm:pt-4">
-      <div
-        className={`mx-auto flex max-w-6xl items-center justify-between gap-4 rounded-2xl border px-4 py-2.5 transition-all duration-300 sm:gap-8 sm:px-6 ${
-          scrolled
-            ? 'border-[#DFCFAF] bg-[#FBF5E8]/95 text-[#2A1C11] shadow-[0_10px_30px_rgba(42,28,17,0.14)] backdrop-blur-md'
-            : 'border-white/15 bg-[#1D130A]/70 text-[#FBF5E8] backdrop-blur-md'
+    <>
+      <header
+        className={`fixed top-0 inset-x-0 z-50 transition-all duration-500 ${
+          isSolid
+            ? 'bg-[#080808]/95 border-b border-[#C6A66A]/20 py-3.5 shadow-[0_8px_32px_rgba(0,0,0,0.65)]'
+            : 'bg-gradient-to-b from-[#080808]/80 via-[#080808]/35 to-transparent py-5 border-b border-transparent'
         }`}
       >
-        {/* Zone 1: Brand Wordmark (Single clean element) */}
-        <a
-          href="#hero"
-          className="font-brand-latin text-2xl font-bold tracking-[0.12em] whitespace-nowrap shrink-0 transition-opacity hover:opacity-85 sm:text-[1.65rem]"
-        >
-          {RESTAURANT_CONFIG.brandLatin}
-        </a>
+        <div className="max-w-[1440px] mx-auto px-5 sm:px-8 lg:px-12 flex items-center justify-between gap-4">
+          {/* Left: AUR Maison Logo */}
+          <div className="flex items-center gap-4 min-w-[120px]">
+            <button
+              type="button"
+              onClick={() => setMobileOpen(true)}
+              aria-label="Open menu"
+              className="lg:hidden p-1.5 text-[#F5F0E8] hover:text-[#D4AF70] transition-colors cursor-pointer"
+            >
+              <Menu className="w-5 h-5" />
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavClick('top')}
+              className="group inline-flex flex-col items-start text-left cursor-pointer"
+            >
+              <span className="font-editorial text-[26px] sm:text-[30px] tracking-[0.28em] font-light text-[#F5F0E8] leading-none group-hover:text-[#D4AF70] transition-colors">
+                AUR
+              </span>
+              <span className="h-[1px] w-0 group-hover:w-full bg-[#C6A66A] transition-all duration-500 mt-1" />
+            </button>
+          </div>
 
-        {/* Zone 2: 5 Clean Single-Line Navigation Links */}
-        <nav
-          aria-label="التنقل الرئيسي"
-          className="hidden items-center gap-6 text-sm font-medium md:flex"
-        >
-          {NAV_LINKS.map((link) => (
-            <a
-              key={link.href}
-              href={link.href}
-              className={`relative py-1 whitespace-nowrap shrink-0 transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-[2px] after:origin-center after:scale-x-0 after:bg-[#E0A422] after:transition-transform after:duration-200 hover:after:scale-x-100 ${
-                scrolled
-                  ? 'text-[#4B3624] hover:text-[#2A1C11]'
-                  : 'text-[#FBF5E8]/90 hover:text-[#F3CA62]'
+          {/* Center: Desktop Primary Navigation */}
+          <nav
+            aria-label="Primary Navigation"
+            className="hidden lg:flex items-center gap-10"
+          >
+            <button
+              type="button"
+              onClick={() => handleNavClick('top')}
+              className="text-[11px] uppercase tracking-[0.24em] text-[#F5F0E8]/90 hover:text-[#D4AF70] transition-colors cursor-pointer"
+            >
+              {t.nav.home}
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavClick('collections-section')}
+              className="text-[11px] uppercase tracking-[0.24em] text-[#F5F0E8]/90 hover:text-[#D4AF70] transition-colors cursor-pointer"
+            >
+              {t.nav.collections}
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavClick('jewelry-catalog')}
+              className="text-[11px] uppercase tracking-[0.24em] text-[#F5F0E8]/90 hover:text-[#D4AF70] transition-colors cursor-pointer"
+            >
+              {t.nav.jewelry}
+            </button>
+            <button
+              type="button"
+              onClick={() => handleNavClick('our-story-section')}
+              className="text-[11px] uppercase tracking-[0.24em] text-[#F5F0E8]/90 hover:text-[#D4AF70] transition-colors cursor-pointer"
+            >
+              {t.nav.ourStory}
+            </button>
+          </nav>
+
+          {/* Right: Utility Actions + Compact Currency/Locale */}
+          <div className="flex items-center gap-3 sm:gap-5">
+            <div className="hidden xl:flex items-center gap-2 pr-3 border-r border-[#C6A66A]/20">
+              <select
+                aria-label="Currency"
+                value={currency}
+                onChange={(e) => setCurrency(e.target.value as CurrencyCode)}
+                className="bg-transparent text-[11px] font-mono-tabular tracking-[0.14em] text-[#C6A66A] hover:text-[#F5F0E8] focus:outline-none cursor-pointer"
+              >
+                <option value="USD" className="bg-[#151515] text-[#F5F0E8]">USD</option>
+                <option value="EUR" className="bg-[#151515] text-[#F5F0E8]">EUR</option>
+                <option value="GBP" className="bg-[#151515] text-[#F5F0E8]">GBP</option>
+              </select>
+              <span className="text-[#C6A66A]/30 text-xs">/</span>
+              <select
+                aria-label="Language"
+                value={language}
+                onChange={(e) => setLanguage(e.target.value as LanguageCode)}
+                className="bg-transparent text-[11px] tracking-[0.14em] uppercase text-[#F5F0E8]/80 hover:text-[#D4AF70] focus:outline-none cursor-pointer"
+              >
+                <option value="en" className="bg-[#151515] text-[#F5F0E8]">EN</option>
+                <option value="fr" className="bg-[#151515] text-[#F5F0E8]">FR</option>
+                <option value="ar" className="bg-[#151515] text-[#F5F0E8]">AR</option>
+              </select>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => setSearchOpen(true)}
+              aria-label={t.nav.search}
+              className="p-1.5 text-[#F5F0E8]/90 hover:text-[#D4AF70] transition-colors cursor-pointer"
+            >
+              <Search className="w-[18px] h-[18px] stroke-[1.5]" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setRoute('account')}
+              aria-label={t.nav.account}
+              className={`p-1.5 transition-colors cursor-pointer ${
+                route === 'account' ? 'text-[#D4AF70]' : 'text-[#F5F0E8]/90 hover:text-[#D4AF70]'
               }`}
             >
-              {link.label}
-            </a>
-          ))}
-        </nav>
+              <User className="w-[18px] h-[18px] stroke-[1.5]" />
+            </button>
 
-        {/* Zone 3: Single Primary Action + Mobile Menu Trigger */}
-        <div className="flex items-center gap-2 shrink-0">
-          <button
-            type="button"
-            onClick={onOrderClick}
-            className="inline-flex cursor-pointer items-center gap-2 rounded-xl bg-[#C2592B] px-4 py-2 text-xs font-bold text-[#FBF5E8] shadow-sm transition-colors duration-200 hover:bg-[#9B421B] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#E0A422] whitespace-nowrap shrink-0 sm:px-5 sm:py-2.5 sm:text-sm"
-          >
-            <ShoppingBag className="h-4 w-4 shrink-0" />
-            <span>طلب دابا</span>
-            {cartCount > 0 && (
-              <span className="font-mono-num rounded-md bg-[#2A1C11]/85 px-1.5 py-0.5 text-[11px] font-semibold text-[#F3CA62] tabular-nums">
-                {cartCount}
-              </span>
-            )}
-          </button>
+            <button
+              type="button"
+              onClick={() => setRoute('wishlist')}
+              aria-label={t.nav.wishlist}
+              className={`relative p-1.5 transition-colors cursor-pointer ${
+                route === 'wishlist' ? 'text-[#D4AF70]' : 'text-[#F5F0E8]/90 hover:text-[#D4AF70]'
+              }`}
+            >
+              <Heart className="w-[18px] h-[18px] stroke-[1.5]" />
+              {wishlistIds.length > 0 && (
+                <span className="absolute -top-0.5 -right-1 min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full bg-[#C6A66A] text-[#080808] text-[9px] font-mono-tabular font-medium">
+                  {wishlistIds.length}
+                </span>
+              )}
+            </button>
 
-          <button
-            type="button"
-            onClick={() => setMobileOpen((prev) => !prev)}
-            aria-label={mobileOpen ? 'إغلاق القائمة' : 'فتح القائمة'}
-            aria-expanded={mobileOpen}
-            className={`inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border transition-colors md:hidden ${
-              scrolled
-                ? 'border-[#DFCFAF] bg-[#F4EAD3] text-[#2A1C11]'
-                : 'border-white/20 bg-white/10 text-[#FBF5E8]'
-            }`}
-          >
-            {mobileOpen ? <X className="h-5 w-5" /> : <Menu className="h-5 w-5" />}
-          </button>
+            <button
+              type="button"
+              onClick={() => setRoute('admin')}
+              aria-label="Atelier Admin"
+              title="Atelier Admin"
+              className={`p-1.5 transition-colors cursor-pointer ${
+                route === 'admin' ? 'text-[#D4AF70]' : 'text-[#F5F0E8]/70 hover:text-[#D4AF70]'
+              }`}
+            >
+              <KeyRound className="w-[17px] h-[17px] stroke-[1.5]" />
+            </button>
+
+            <button
+              type="button"
+              onClick={() => setCartOpen(true)}
+              aria-label={t.nav.bag}
+              className="relative p-1.5 text-[#F5F0E8]/90 hover:text-[#D4AF70] transition-colors cursor-pointer"
+            >
+              <ShoppingBag className="w-[18px] h-[18px] stroke-[1.5]" />
+              {cartItemCount > 0 && (
+                <span className="absolute -top-0.5 -right-1 min-w-[16px] h-4 px-1 flex items-center justify-center rounded-full bg-[#D4AF70] text-[#080808] text-[9px] font-mono-tabular font-medium">
+                  {cartItemCount}
+                </span>
+              )}
+            </button>
+          </div>
         </div>
-      </div>
+      </header>
 
-      {/* Responsive Mobile Navigation Drawer */}
-      {mobileOpen && (
-        <nav
-          aria-label="قائمة الجوال"
-          className="mx-auto mt-2 max-w-6xl rounded-2xl border border-[#DFCFAF] bg-[#FBF5E8]/98 p-4 text-[#2A1C11] shadow-xl backdrop-blur-md md:hidden"
-        >
-          <ul className="flex flex-col divide-y divide-[#DFCFAF]/70">
-            {NAV_LINKS.map((link) => (
-              <li key={link.href}>
-                <a
-                  href={link.href}
-                  onClick={() => setMobileOpen(false)}
-                  className="flex min-h-[44px] items-center justify-between px-2 py-2.5 text-sm font-semibold text-[#2A1C11] hover:text-[#C2592B]"
-                >
-                  <span>{link.label}</span>
-                  <span className="text-xs text-[#705843]" aria-hidden="true">
-                    ←
-                  </span>
-                </a>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      )}
-    </header>
+      {/* Mobile Drawer */}
+      <AnimatePresence>
+        {mobileOpen && (
+          <motion.div
+            initial={{ opacity: 0 }}
+            animate={{ opacity: 1 }}
+            exit={{ opacity: 0 }}
+            className="fixed inset-0 z-[70] bg-[#080808]/95 flex flex-col justify-between p-8"
+          >
+            <div className="flex items-center justify-between border-b border-[#C6A66A]/20 pb-5">
+              <span className="font-editorial text-2xl tracking-[0.28em] text-[#F5F0E8]">
+                AUR
+              </span>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(false)}
+                aria-label="Close menu"
+                className="p-2 text-[#F5F0E8] hover:text-[#D4AF70]"
+              >
+                <X className="w-6 h-6 stroke-[1.5]" />
+              </button>
+            </div>
+
+            <nav className="flex flex-col gap-7 my-auto">
+              <button
+                type="button"
+                onClick={() => handleNavClick('top')}
+                className="text-left font-editorial text-3xl tracking-[0.08em] text-[#F5F0E8] hover:text-[#D4AF70]"
+              >
+                {t.nav.home}
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavClick('collections-section')}
+                className="text-left font-editorial text-3xl tracking-[0.08em] text-[#F5F0E8] hover:text-[#D4AF70]"
+              >
+                {t.nav.collections}
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavClick('jewelry-catalog')}
+                className="text-left font-editorial text-3xl tracking-[0.08em] text-[#F5F0E8] hover:text-[#D4AF70]"
+              >
+                {t.nav.jewelry}
+              </button>
+              <button
+                type="button"
+                onClick={() => handleNavClick('our-story-section')}
+                className="text-left font-editorial text-3xl tracking-[0.08em] text-[#F5F0E8] hover:text-[#D4AF70]"
+              >
+                {t.nav.ourStory}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setRoute('wishlist');
+                }}
+                className="text-left font-editorial text-2xl tracking-[0.08em] text-[#C6A66A]"
+              >
+                {t.nav.wishlist} ({wishlistIds.length})
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setRoute('account');
+                }}
+                className="text-left font-editorial text-2xl tracking-[0.08em] text-[#C6A66A]"
+              >
+                {t.nav.account}
+              </button>
+              <button
+                type="button"
+                onClick={() => {
+                  setMobileOpen(false);
+                  setRoute('admin');
+                }}
+                className="text-left font-editorial text-2xl tracking-[0.08em] text-[#C6A66A]/80"
+              >
+                Atelier Admin
+              </button>
+            </nav>
+
+            <div className="pt-6 border-t border-[#C6A66A]/20 flex items-center justify-between gap-4">
+              <div className="flex items-center gap-3">
+                {(['USD', 'EUR', 'GBP'] as CurrencyCode[]).map((code) => (
+                  <button
+                    key={code}
+                    type="button"
+                    onClick={() => setCurrency(code)}
+                    className={`px-2.5 py-1 text-xs font-mono-tabular border transition-colors ${
+                      currency === code
+                        ? 'border-[#D4AF70] text-[#D4AF70]'
+                        : 'border-white/15 text-[#F5F0E8]/60'
+                    }`}
+                  >
+                    {code}
+                  </button>
+                ))}
+              </div>
+              <div className="flex items-center gap-2">
+                {(['en', 'fr', 'ar'] as LanguageCode[]).map((lang) => (
+                  <button
+                    key={lang}
+                    type="button"
+                    onClick={() => setLanguage(lang)}
+                    className={`px-2.5 py-1 text-xs uppercase border transition-colors ${
+                      language === lang
+                        ? 'border-[#D4AF70] text-[#D4AF70]'
+                        : 'border-white/15 text-[#F5F0E8]/60'
+                    }`}
+                  >
+                    {lang}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </>
   );
-}
+};
